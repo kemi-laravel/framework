@@ -70,6 +70,9 @@ class PendingBroadcast
      */
     public function __destruct()
     {
-        $this->events->dispatch($this->event);
+        if ($this->events instanceof Dispatcher) {
+            $this->events->dispatch($this->event);
+        }
     }
+
 }
